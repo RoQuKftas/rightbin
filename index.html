@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RightBin — the right bin, for your street</title>
+<meta name="description" content="Point your camera at any item. RightBin tells you the right bin for your district, the prep steps that decide whether it gets recycled, and the regulation behind the answer. Runs entirely in your browser.">
+<meta name="theme-color" content="#0e7a56">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#" data-nav="home" aria-label="RightBin home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" class="brand-mark">
+        <path d="M7 10h18l-1.6 16.2a2 2 0 0 1-2 1.8H10.6a2 2 0 0 1-2-1.8L7 10Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M12 10V7.2A1.2 1.2 0 0 1 13.2 6h5.6A1.2 1.2 0 0 1 20 7.2V10M25 10H7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M14 15v7M18 15v7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">RightBin</span>
+      <span class="brand-tag">beta</span>
+    </a>
+    <nav class="head-nav" aria-label="Sections">
+      <button type="button" data-nav="home" class="on">Analyze</button>
+      <button type="button" data-nav="dashboard">My impact</button>
+      <button type="button" data-nav="pack">Rule packs</button>
+    </nav>
+    <label class="region-pick">
+      <span>Your city</span>
+      <select id="region-select" aria-label="Choose your city"></select>
+    </label>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============ HOME ============ -->
+  <section id="view-home" class="view">
+    <div class="wrap">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow" id="hero-eyebrow">Bucheon · Gyeonggi-do</p>
+          <h1>Point at it.<br>We’ll tell you the right bin <em>for your street.</em></h1>
+          <p class="lede">The same bottle is a different answer in Seoul, Austin and Bengaluru. RightBin recognises the item on your device, applies <strong id="hero-region">Bucheon</strong>’s published rules, and shows the regulation behind every line.</p>
+          <div class="hero-badges">
+            <span class="badge">Runs in your browser</span>
+            <span class="badge">No server, no account</span>
+            <span class="badge">Every answer cited</span>
+          </div>
+        </div>
+        <div class="region-strip" id="region-strip" role="group" aria-label="City presets"></div>
+      </div>
+
+      <div class="capture">
+        <label class="drop" id="drop" for="file-input" tabindex="0">
+          <input id="file-input" type="file" accept="image/*" capture="environment" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="drop-icon"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2a2 2 0 0 0 1.6-.8l.7-.9A2 2 0 0 1 11.6 3h.8a2 2 0 0 1 1.6.8l.7.9a2 2 0 0 0 1.6.8h1.2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-8Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12.2" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span class="drop-title">Take a photo or choose one</span>
+          <span class="drop-sub">JPG, PNG or HEIC · processed on this device</span>
+        </label>
+
+        <div class="samples">
+          <p class="samples-title">or try a sample <span>— what a judge sees in one click</span></p>
+          <div class="sample-grid" id="sample-grid"></div>
+          <p class="credit-line">Sample photos from Wikimedia Commons (CC0 / CC BY / CC BY-SA). <a href="CREDITS.md" target="_blank" rel="noopener">Credits</a></p>
+        </div>
+      </div>
+
+      <div class="search-block">
+        <label class="field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <input id="search" type="search" placeholder="Or type what you’re holding — e.g. “toothbrush”, “칫솔”, “pizza box”" autocomplete="off" aria-label="Search an item">
+        </label>
+        <ul class="results" id="search-results" role="listbox" aria-label="Matching items"></ul>
+      </div>
+
+      <div class="how">
+        <article>
+          <span class="step-no">1</span>
+          <h3>Recognise, on device</h3>
+          <p>A quantized CLIP model runs in this tab through WebAssembly. Your photo never leaves the browser — you can watch the network tab.</p>
+        </article>
+        <article>
+          <span class="step-no">2</span>
+          <h3>Apply your city’s rules</h3>
+          <p>Not a guess from a language model: a rule pack built from each city’s published guidance, with the conflicting line shown when cities disagree.</p>
+        </article>
+        <article>
+          <span class="step-no">3</span>
+          <h3>Prove it</h3>
+          <p>Every answer carries the quote and the link it came from. Where we could not verify a rule, the app says so instead of inventing one.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="view-result" class="view" hidden>
+    <div class="wrap">
+      <div class="result-toolbar">
+        <button type="button" class="btn ghost" id="result-back">← Analyze another</button>
+        <button type="button" class="btn ghost" id="result-change">Not this item?</button>
+      </div>
+      <div id="result-body"></div>
+    </div>
+  </section>
+
+  <!-- ============ DASHBOARD ============ -->
+  <section id="view-dashboard" class="view" hidden>
+    <div class="wrap">
+      <h1 class="page-title">My impact</h1>
+      <p class="lede narrow">Everything here is stored in this browser only. It is a log of what <em>you</em> sorted, not an estimate of the world.</p>
+      <div class="stats" id="stats"></div>
+      <div class="card chart-card">
+        <div class="card-head">
+          <h2>Last 7 days</h2>
+          <span class="muted" id="chart-sub"></span>
+        </div>
+        <div id="chart" class="chart"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2>Disposal log</h2>
+          <button type="button" class="btn ghost small" id="clear-log">Clear log</button>
+        </div>
+        <ul class="log" id="log-list"></ul>
+      </div>
+      <p class="fineprint" id="impact-method"></p>
+    </div>
+  </section>
+
+  <!-- ============ RULE PACKS ============ -->
+  <section id="view-pack" class="view" hidden>
+    <div class="wrap">
+      <h1 class="page-title">Rule packs</h1>
+      <p class="lede narrow">A city’s rules are a data file, not code. Add a JSON file and RightBin can answer for a new district — the same engine, the same citations.</p>
+      <div class="pack-grid">
+        <div class="card">
+          <div class="card-head">
+            <h2 id="pack-title">Seoul</h2>
+            <span class="pill" id="pack-pill">4 cities loaded</span>
+          </div>
+          <p class="muted" id="pack-note"></p>
+          <dl class="pack-meta" id="pack-meta"></dl>
+          <div class="pack-actions">
+            <button type="button" class="btn" id="pack-download">Download this pack (.json)</button>
+            <label class="btn ghost" for="pack-upload">Import a pack
+              <input id="pack-upload" type="file" accept="application/json,.json" hidden>
+            </label>
+          </div>
+          <div id="pack-validation" class="validation" hidden></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>How a pack is shaped</h2></div>
+          <pre class="code" id="pack-schema"></pre>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Current pack, as JSON</h2><span class="muted">what an auditor or a city official can read</span></div>
+        <pre class="code tall" id="pack-json"></pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>RightBin</strong> — built for Arbiter Hacks V1, Theme: Rethinking Waste.</p>
+    <p class="muted">On-device model: <a href="https://huggingface.co/Xenova/clip-vit-base-patch32" target="_blank" rel="noopener">CLIP ViT-B/32 (ONNX)</a> via Transformers.js. Rules: see each city’s citations in the app. Source: <a id="repo-link" href="https://github.com/RoQuKftas/rightbin" target="_blank" rel="noopener">github.com/RoQuKftas/rightbin</a>.</p>
+  </div>
+</footer>
+
+<!-- scanning overlay -->
+<div id="scan" class="scan" hidden aria-live="polite">
+  <div class="scan-card">
+    <div class="scan-thumb"><img id="scan-img" alt=""></div>
+    <h3 id="scan-title">Reading the photo…</h3>
+    <p id="scan-sub" class="muted">First run downloads a ~40 MB model once; after that it is cached.</p>
+    <div class="bar"><i id="scan-bar"></i></div>
+    <p class="scan-meta" id="scan-meta"></p>
+    <button type="button" class="btn ghost" id="scan-skip">Skip — I’ll choose the item</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

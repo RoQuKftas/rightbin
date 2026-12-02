@@ -1,0 +1,12 @@
+{
+  "name": "rightbin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The right bin, for your street — on-device waste recognition with per-city rules and citations.",
+  "scripts": {
+    "test": "node scripts/verify-packs.mjs",
+    "serve": "python3 -m http.server 8000"
+  },
+  "license": "MIT"
+}

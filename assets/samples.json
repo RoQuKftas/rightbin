@@ -1,0 +1,47 @@
+{
+  "note": "Photos from Wikimedia Commons, resized to 720 px for the demo. Each file keeps its own license; see CREDITS.md. `expects` is the item the sample depicts — used only to score the demo, never fed to the model.",
+  "samples": [
+    {
+      "file": "assets/samples/pet-bottle.jpg",
+      "title": "Clear PET water bottle",
+      "expects": "pet_bottle_clear",
+      "credit": "Feralbt, CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Botella_de_pl%C3%A1stico_-_PET.jpg"
+    },
+    {
+      "file": "assets/samples/pizza-box.jpg",
+      "title": "Greasy pizza box",
+      "expects": "pizza_box",
+      "credit": "Nenad Stojkovic, CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:One_piece_of_pizza_in_cardboard_pizza_box._Closeup._(49153886291).jpg"
+    },
+    {
+      "file": "assets/samples/receipt.jpg",
+      "title": "Paper receipt",
+      "expects": "receipt",
+      "credit": "Corn cheese, CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Family_Dollar_store_receipt.jpg"
+    },
+    {
+      "file": "assets/samples/toothbrush.jpg",
+      "title": "Toothbrushes",
+      "expects": "toothbrush",
+      "credit": "Jonas Bergsten, public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Toothbrush_x3_20050716_001.jpg"
+    },
+    {
+      "file": "assets/samples/aluminum-can.jpg",
+      "title": "Aluminum can",
+      "expects": "aluminum_can",
+      "credit": "DimiTalen, CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Can_of_Diet_Sierra_Mist_lemon-lime_soda,_2011.jpg"
+    },
+    {
+      "file": "assets/samples/glass-bottle.jpg",
+      "title": "Glass bottles (soju)",
+      "expects": "glass_bottle",
+      "credit": "Piotrus, CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Soju_bottles_in_a_glass_recycling_bin,_near_apartment_complex,_in_Korea.jpg"
+    }
+  ]
+}
