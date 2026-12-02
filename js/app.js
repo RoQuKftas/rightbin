@@ -3,6 +3,14 @@ import { ITEMS, ITEMS_BY_ID, searchItems } from "./items.js";
 import { PACKS, PACKS_BY_ID, resolve, compareItem, impactOf, validatePack, registerPack, CO2E_FACTORS, defaultRegion } from "./engine.js";
 import { classify, quickEstimate, toDataUrl, getModelState } from "./classify.js";
 
+// A tiny error monitor. It is how we can say "zero console errors" without a special build:
+// read window.__rbErrors in devtools after a session.
+window.__rbErrors = [];
+addEventListener("error", (e) => window.__rbErrors.push(String((e && e.message) || e)));
+addEventListener("unhandledrejection", (e) =>
+  window.__rbErrors.push(`unhandledrejection: ${String((e && e.reason && e.reason.message) || (e && e.reason))}`)
+);
+
 const STORE_REGION = "rightbin.region.v1";
 const STORE_LOG = "rightbin.log.v1";
 const STORE_STEPS = "rightbin.steps.v1";
@@ -63,6 +71,13 @@ function saveJSON(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode */ }
 }
 const pack = () => PACKS_BY_ID[state.region] || PACKS[0];
+
+function hintFor(bin, p) {
+  if (bin.stream === "recycle" || bin.stream === "organic") return p.collection;
+  if (bin.stream === "trash") return `Bag it — general waste in ${p.city} goes out on its own schedule, not with the recycling.`;
+  if (bin.stream === "dropoff") return "Take it to a drop-off point; it is not collected at the curb.";
+  return "Use a designated collection point — not the curbside recycling.";
+}
 
 /* ---------------- routing ---------------- */
 function show(view) {
@@ -333,7 +348,7 @@ function renderResult() {
         <span class="label">Put it in</span>
         <h3>${esc(r.bin.en)}</h3>
         <p class="ko-sub">${esc(r.bin.ko)}</p>
-        <p class="hint">${esc(r.pack.collection)}</p>
+        <p class="hint">${esc(hintFor(r.bin, r.pack))}</p>
       </div>
     </div>
     ${confNote}
@@ -409,13 +424,13 @@ function renderDashboard() {
     const next = new Date(d);
     next.setDate(next.getDate() + 1);
     const count = log.filter((e) => e.at >= d.getTime() && e.at < next.getTime()).length;
-    days.push({ label: d.toLocaleDateString(undefined, { weekday: "short" }), count });
+    days.push({ label: d.toLocaleDateString("en-US", { weekday: "short" }), count });
   }
   const max = Math.max(1, ...days.map((d) => d.count));
   $("#chart").innerHTML = days
     .map((d) => `<div class="bar-wrap"><div class="fill" style="height:${Math.round((d.count / max) * 100)}%" title="${d.count} items"></div><span class="d">${d.label}</span></div>`)
     .join("");
-  $("#chart-sub").textContent = `${log.length} items logged`;
+  $("#chart-sub").textContent = `${log.length} item${log.length === 1 ? "" : "s"} logged`;
 
   $("#log-list").innerHTML = log.length
     ? log
@@ -424,7 +439,7 @@ function renderDashboard() {
           let bin = null;
           try { bin = resolve(e.itemId, e.regionId).bin; } catch {}
           const item = ITEMS_BY_ID[e.itemId];
-          const when = new Date(e.at).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+          const when = new Date(e.at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
           return `<li><span class="dot" style="--b:${bin ? bin.color : "#ccc"}"></span>
             <span>${esc(item ? item.en : e.itemId)} <span class="muted">→ ${esc(bin ? bin.en : "?")} · ${esc(PACKS_BY_ID[e.regionId]?.city || e.regionId)}</span></span>
             <span class="when">${esc(when)}</span></li>`;

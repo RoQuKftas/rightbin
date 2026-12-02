@@ -10,7 +10,7 @@ export default {
   country: "KR",
   region: "Gyeonggi-do, Republic of Korea",
   note: "Curbside collection only, by district (동). Recycling days are Mon/Wed/Fri or Tue/Thu/Sat depending on the district, and the set-out window is strict.",
-  collection: "Put recycling out between 20:00 the night before and 06:00 on collection day — outside that window it is left behind.",
+  collection: "Put recycling out between 20:00 the night before and 06:00 on collection day. Nothing goes out on the eve of a Sunday or public holiday — the city does not collect then.",
   bins: {
     clear_pet: { en: "Transparent PET (separate)", ko: "투명 페트병 (별도 배출)", color: "#29b6f6", icon: "bottle", stream: "recycle" },
     recycle: { en: "Recycling net / bin", ko: "재활용 그물망·수거함", color: "#f2994a", icon: "plastic", stream: "recycle" },
@@ -57,6 +57,61 @@ export default {
       quote: "치킨박스, 피자박스 등 음식 포장용기: 이물질이 묻지 않았으면 분리배출 가능. 이물질이 묻은 경우 종량제봉투에 버려주세요.",
       retrieved: "2026-12-02",
     },
+    mev_card: {
+      label: "Ministry of Environment — separation guideline, 가. 골판지류",
+      url: "https://news.seoul.go.kr/env/archives/564022",
+      quote:
+        "가. 골판지류: 비닐코팅 부분, 상자에 붙어있는 테이프·철핀, 알루미늄박 등을 제거하고 접어서 배출 / 비해당품목: 택배용 보냉 상자류 등 내부에 알루미늄박, 비닐 등이 부착되어 종이와 분리되지 않는 상자류",
+      retrieved: "2026-12-02",
+    },
+    mev_paper: {
+      label: "Ministry of Environment — separation guideline, 나. 골판지 외 종이류 · 종이팩",
+      url: "https://news.seoul.go.kr/env/archives/564022",
+      quote:
+        "나. 골판지 외 종이류 · 종이팩: 내용물을 비우고 물로 헹구는 등 이물질을 제거하고 말린 후 배출, 종이팩 전용수거함에 배출 / 비해당품목: 택배전표, 영수증 감열지, 사진용지, 종이호일, 색지, 사용한 화장지 등",
+      retrieved: "2026-12-02",
+    },
+    mev_glass: {
+      label: "Ministry of Environment — separation guideline, 다. 유리병",
+      url: "https://news.seoul.go.kr/env/archives/564022",
+      quote:
+        "다. 유리병: 내용물을 비우고 물로 헹구는 등 이물질을 제거하여 배출, 유리병이 깨지지 않도록 주의 / 비해당품목: 깨진 유리제품(신문지 등에 싸서 종량제봉투에 배출)",
+      retrieved: "2026-12-02",
+    },
+    mev_can: {
+      label: "Ministry of Environment — separation guideline, 라. 금속캔",
+      url: "https://news.seoul.go.kr/env/archives/564022",
+      quote:
+        "라. 금속캔: 내용물을 비우고 물로 헹구는 등 이물질을 제거하여 배출, 플라스틱 뚜껑 등 금속캔과 다른 재질은 제거한 후 배출 / 알루미늄 호일은 종량제봉투 등 지자체 조례에 따라 제출",
+      retrieved: "2026-12-02",
+    },
+    mev_plastic: {
+      label: "Ministry of Environment — separation guideline, 바. 합성수지 용기·트레이류",
+      url: "https://news.seoul.go.kr/env/archives/564022",
+      quote:
+        "바. 합성수지 용기·트레이류: 무색 투명한 먹는샘물·음료 PET병을 제외한 PET 용기·트레이류, PVC·PE·PP·PS 재질 등의 용기·트레이류 — 내용물을 비우고 물로 헹구는 등 이물질을 제거, 부착상표·부속품 등 본체와 다른 재질은 제거 / 비해당 품목: 혼합재질 완구·문구류, 옷걸이, 칫솔, CD·DVD 등은 종량제봉투",
+      retrieved: "2026-12-02",
+    },
+    bucheon_food: {
+      label: "Bucheon City — “Food waste” (Resources Circulation Division, last updated 2025-08-26)",
+      url: "https://www.bucheon.go.kr/site/homepage/menu/viewMenu?menuid=148006007006002",
+      quote:
+        "음식물 쓰레기 전용봉투 외 일반봉투에 버리면 절대 안됩니다(100만원 이하 과태료) / 이물질 및 물기를 최대한 제거 / 재활용이 안 되는 음식물류는 일반쓰레기 종량제봉투에 배출 — 딱딱한 껍데기(호두·밤·파인애플), 씨(복숭아·살구), 육류의 털 및 뼈다귀, 어패류 껍데기, 1회용 티백",
+      retrieved: "2026-12-02",
+    },
+    bucheon_life: {
+      label: "Bucheon City — “Household waste” (last updated 2025-11-12)",
+      url: "https://www.bucheon.go.kr/site/homepage/menu/viewMenu?menuid=148006007006001",
+      quote:
+        "칼 등 재활용 되지 않는 날카로운 물건은 종이에 싸서 테이프로 고정 후, 종량제봉투의 다른 쓰레기 사이에 넣어 안전하게 배출해 주세요. / 배출시간: 저녁 8시 ~ 다음날 아침 6시, 토요일 및 공휴일 전날은 배출하지 마세요.",
+      retrieved: "2026-12-02",
+    },
+    mev_textile: {
+      label: "Ministry of Environment — separation guideline, 자. 의류 및 원단류",
+      url: "https://news.seoul.go.kr/env/archives/564022",
+      quote: "자. 의류 및 원단류: 지자체 또는 민간 재활용사업자가 비치한 폐의류 전용수거함에 배출하거나, 문전수거 지역에서는 마대 등에 담거나 묵어서 대문 앞 배출",
+      retrieved: "2026-12-02",
+    },
   },
   categories: {
     clear_pet: {
@@ -70,14 +125,14 @@ export default {
       bin: "recycle",
       steps: ["Empty and rinse", "Remove the label", "Put it in the recycling net with other plastics"],
       warn: ["Only colorless bottles go in the clear PET stream."],
-      cite: ["bucheon", "mev"],
+      cite: ["bucheon", "mev_plastic"],
       confidence: "official",
     },
     plastic_rigid: {
       bin: "recycle",
       steps: ["Empty it and rinse", "Remove labels and parts of other materials", "Drop it in the recycling net or bin"],
       warn: ["Food that cannot be washed off means the item goes in the pay-as-you-throw bag."],
-      cite: ["bucheon", "mev"],
+      cite: ["bucheon", "mev_plastic"],
       confidence: "official",
     },
     plastic_film: {
@@ -98,7 +153,7 @@ export default {
       bin: "paper",
       steps: ["Remove tape and labels", "Flatten the box", "Tie boxes together with string — they do not go in the net"],
       warn: ["Foil- or vinyl-lined insulated boxes are general waste."],
-      cite: ["bucheon", "mev"],
+      cite: ["bucheon", "mev_card"],
       confidence: "official",
     },
     paper_soiled: {
@@ -119,7 +174,7 @@ export default {
       bin: "paper",
       steps: ["Empty and rinse", "Flatten and dry it", "Bucheon pays back: 1 kg of cartons earns one 10 L pay-as-you-throw bag at your district office"],
       warn: ["Cartons must be dry and separate from other paper."],
-      cite: ["bucheon_reward", "mev"],
+      cite: ["bucheon_reward", "mev_paper"],
       confidence: "official",
     },
     paper_coated: {
@@ -133,28 +188,28 @@ export default {
       bin: "glass",
       steps: ["Empty and rinse", "Remove the cap", "Do not break it"],
       warn: ["Broken glass must be wrapped and put in general waste."],
-      cite: ["bucheon", "mev"],
+      cite: ["bucheon", "mev_glass"],
       confidence: "official",
     },
     glass_broken: {
       bin: "general",
-      steps: ["Wrap the shards in newspaper", "Tape it shut", "Put it in the pay-as-you-throw bag"],
-      warn: ["Loose shards injure collection crews."],
-      cite: ["mev"],
+      steps: ["Wrap the shards in newspaper", "Tape it shut", "Put it in the pay-as-you-throw bag, between other waste"],
+      warn: ["Loose shards injure collection crews — Bucheon asks for the same treatment for knives."],
+      cite: ["mev_glass", "bucheon_life"],
       confidence: "official",
     },
     metal: {
       bin: "metal",
       steps: ["Empty and rinse", "Remove plastic caps", "Put it with the cans in the net"],
       warn: ["Gas canisters need their gas released outdoors first."],
-      cite: ["bucheon", "mev"],
+      cite: ["bucheon", "mev_can"],
       confidence: "official",
     },
     foil: {
       bin: "general",
       steps: ["Wipe off food", "Bag it with general waste"],
       warn: ["Aluminum foil is listed as non-recyclable nationally."],
-      cite: ["mev"],
+      cite: ["mev_can"],
       confidence: "official",
     },
     styrofoam: {
@@ -173,9 +228,9 @@ export default {
     },
     organic: {
       bin: "food",
-      steps: ["Drain the liquid", "Take out bones and shells", "Use the food waste bin"],
-      warn: ["Bones and shells are general waste, not food waste."],
-      cite: ["bucheon"],
+      steps: ["Drain the liquid", "Take out bones, shells and hard seeds — those are general waste", "Put it in the food-waste bag, not a plain one"],
+      warn: ["Food in a normal pay-as-you-throw bag is a fine of up to ₩1,000,000 in Bucheon."],
+      cite: ["bucheon_food"],
       confidence: "official",
     },
     hazardous: {
@@ -196,7 +251,7 @@ export default {
       bin: "textile",
       steps: ["Keep it clean and dry", "Bag it", "Use the clothing bank"],
       warn: ["Wet clothes are refused."],
-      cite: ["mev"],
+      cite: ["mev_textile"],
       confidence: "official",
     },
     composite: {
@@ -208,7 +263,7 @@ export default {
     },
     wood: {
       bin: "general",
-      steps: ["Bag it with general waste"],
+      steps: ["Break long ones in half", "Bag them with general waste"],
       warn: ["Wooden chopsticks are not accepted in paper or plastics."],
       cite: ["mev"],
       confidence: "derived",

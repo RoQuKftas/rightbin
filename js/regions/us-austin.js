@@ -9,7 +9,7 @@ export default {
   country: "US",
   region: "Texas, United States",
   note: "Single-stream curbside: recycling every other week in the blue cart, composting weekly in the green cart. Apartments use private haulers.",
-  collection: "Carts at the curb by 5:30 a.m. Never bag your recycling — bags are pulled out and landfilled.",
+  collection: "Carts at the curb by 5:30 a.m. Never bag it — bags and film are pulled out and landfilled, even when the contents are right.",
   bins: {
     blue: { en: "Blue recycling cart", ko: "파란 재활용 카트", color: "#1565c0", icon: "bottle", stream: "recycle" },
     green: { en: "Green composting cart", ko: "초록 퇴비 카트", color: "#2e7d32", icon: "food", stream: "organic" },
@@ -98,7 +98,7 @@ export default {
     },
     paper_thermal: {
       bin: "trash",
-      steps: ["Trash cart"],
+      steps: ["Keep it out of the blue cart", "Trash cart"],
       warn: ["Receipts are not on Austin's accepted paper list. The city's “What Do I Do With” tool is the authority — treat this answer as our best reading, not a quote."],
       cite: ["arr_blue"],
       confidence: "unverified",
@@ -189,7 +189,7 @@ export default {
     },
     composite: {
       bin: "trash",
-      steps: ["Trash cart"],
+      steps: ["No cart takes mixed-material plastic", "Trash cart"],
       warn: ["Mixed plastic-and-fiber goods have no recycling path here."],
       cite: ["arr_plastics"],
       confidence: "derived",

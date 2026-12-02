@@ -47,6 +47,54 @@ export default {
         "치킨박스, 피자박스 등 음식 포장용기는 내용물을 비우고 이물질이 묻지 않았으면 분리배출이 가능합니다. 이물질이 묻은 경우 종량제봉투에 버려주세요.",
       retrieved: "2026-12-02",
     },
+    mev_card: {
+      label: "Ministry of Environment — separation guideline, 가. 골판지류 (annex 2 of the Seoul page)",
+      url: "https://news.seoul.go.kr/env/archives/564022",
+      quote:
+        "가. 골판지류: 비닐코팅 부분, 상자에 붙어있는 테이프·철핀, 알루미늄박 등을 제거하고 접어서 배출 / 비해당품목: 택배용 보냉 상자류 등 내부에 알루미늄박, 비닐 등이 부착되어 종이와 분리되지 않는 상자류",
+      retrieved: "2026-12-02",
+    },
+    mev_paper: {
+      label: "Ministry of Environment — separation guideline, 나. 골판지 외 종이류 (annex 2 of the Seoul page)",
+      url: "https://news.seoul.go.kr/env/archives/564022",
+      quote:
+        "나. 골판지 외 종이류 · 종이팩: 내용물을 비우고 물로 헹구는 등 이물질을 제거하고 말린 후 배출, 빨대·비닐 등 종이팩과 다른 재질은 제거, 종이팩 전용수거함에 배출 / 비해당품목: 알루미늄 등 금속이 박힌 복합소재 종이, 택배전표, 영수증 감열지, 사진용지, 종이호일, 색지, 사용한 화장지 등",
+      retrieved: "2026-12-02",
+    },
+    mev_glass: {
+      label: "Ministry of Environment — separation guideline, 다. 유리병 (annex 2 of the Seoul page)",
+      url: "https://news.seoul.go.kr/env/archives/564022",
+      quote:
+        "다. 유리병 · 음료수병, 기타 병류: 내용물을 비우고 물로 헹구는 등 이물질을 제거하여 배출, 유리병이 깨지지 않도록 주의, 접착제로 부착되지 아니하여 상표제거가 가능한 경우 상표를 제거한 후 배출 / 비해당품목: 깨진 유리제품(신문지 등에 싸서 종량제봉투에 배출)",
+      retrieved: "2026-12-02",
+    },
+    mev_can: {
+      label: "Ministry of Environment — separation guideline, 라. 금속캔 (annex 2 of the Seoul page)",
+      url: "https://news.seoul.go.kr/env/archives/564022",
+      quote:
+        "라. 금속캔 · 음료·주류캔, 식료품캔: 내용물을 비우고 물로 헹구는 등 이물질을 제거하여 배출, 플라스틱 뚜껑 등 금속캔과 다른 재질은 제거한 후 배출 / 알루미늄 호일은 종량제봉투 등 지자체 조례에 따라 제출",
+      retrieved: "2026-12-02",
+    },
+    mev_plastic: {
+      label: "Ministry of Environment — separation guideline, 바. 합성수지 용기·트레이류 (annex 2 of the Seoul page)",
+      url: "https://news.seoul.go.kr/env/archives/564022",
+      quote:
+        "바. 합성수지 용기·트레이류: 무색 투명한 먹는샘물·음료 PET병을 제외한 PET 용기·트레이류, PVC·PE·PP·PS 재질 등의 용기·트레이류 — 내용물을 비우고 물로 헹구는 등 이물질을 제거하여 배출, 부착상표·부속품 등 본체와 다른 재질은 제거, 펌핑용기는 내부 철제 스프링을 제거 / 비해당 품목: 플라스틱 이외의 재질이 부착된 완구·문구류, 옷걸이, 칫솔, CD·DVD 등은 종량제봉투",
+      retrieved: "2026-12-02",
+    },
+    mev_textile: {
+      label: "Ministry of Environment — separation guideline, 자. 의류 및 원단류 (annex 2 of the Seoul page)",
+      url: "https://news.seoul.go.kr/env/archives/564022",
+      quote: "자. 의류 및 원단류: 지자체 또는 민간 재활용사업자가 비치한 폐의류 전용수거함에 배출하거나, 문전수거 지역에서는 물기에 젖지 않도록 마대 등에 담거나 묵어서 대문 앞 배출",
+      retrieved: "2026-12-02",
+    },
+    seoul_food: {
+      label: "Seoul — “Food that is general waste, not food waste” (same 2025 standard)",
+      url: "https://news.seoul.go.kr/env/archives/564022",
+      quote:
+        "음식물인데 일반쓰레기인 것들: 어패류 껍데기, 딱딱한 과일 껍데기와 씨앗, 육류와 생선의 뼈, 양파 껍질·채소 뿌리, 달걀·메추리 등 알 껍데기",
+      retrieved: "2026-12-02",
+    },
   },
   categories: {
     clear_pet: {
@@ -60,14 +108,14 @@ export default {
       bin: "plastic",
       steps: ["Empty and rinse", "Remove the label", "Put it with other plastics — not in the clear PET bin"],
       warn: ["Only colorless, transparent drink bottles belong in the clear PET bin."],
-      cite: ["seoul2025", "mev"],
+      cite: ["mev_plastic"],
       confidence: "official",
     },
     plastic_rigid: {
       bin: "plastic",
       steps: ["Empty it and rinse", "Remove labels and any part of another material", "Remove the spring from pump bottles", "Put it loose in the plastics bin"],
       warn: ["If food or oil cannot be cleaned off, it goes in the pay-as-you-throw bag instead."],
-      cite: ["mev"],
+      cite: ["mev_plastic"],
       confidence: "official",
     },
     plastic_film: {
@@ -88,7 +136,7 @@ export default {
       bin: "paper",
       steps: ["Remove tape, labels and any plastic window", "Flatten the box", "Tie boxes together"],
       warn: ["Insulated delivery boxes lined with foil or vinyl are trash, not paper."],
-      cite: ["mev", "seoul2025"],
+      cite: ["mev_card", "seoul2025"],
       confidence: "official",
     },
     paper_soiled: {
@@ -109,7 +157,7 @@ export default {
       bin: "paper",
       steps: ["Empty and rinse", "Open it flat and let it dry", "Keep it separate from other paper — carton-only bin if there is one, otherwise tie it"],
       warn: ["A wet or sour carton contaminates the paper load."],
-      cite: ["mev"],
+      cite: ["mev_paper"],
       confidence: "official",
     },
     paper_coated: {
@@ -123,28 +171,28 @@ export default {
       bin: "glass",
       steps: ["Empty and rinse", "Take off the cap — the plastic cap goes with plastics", "Remove the label if it peels off", "Do not break it"],
       warn: ["Broken glass cannot be sorted by machine — wrap it and use general waste."],
-      cite: ["mev", "seoul2025"],
+      cite: ["mev_glass", "seoul2025"],
       confidence: "official",
     },
     glass_broken: {
       bin: "general",
       steps: ["Wrap the shards in newspaper", "Tape the parcel shut", "Small amounts: pay-as-you-throw bag; large amounts: special bag"],
       warn: ["Never put loose shards in a recycling bin — it injures collectors."],
-      cite: ["seoul2025"],
+      cite: ["mev_glass", "seoul2025"],
       confidence: "official",
     },
     metal: {
       bin: "metal",
       steps: ["Empty it and rinse", "Remove the plastic cap or ring", "Do not leave cigarette butts inside"],
       warn: ["Aerosol and butane containers need the gas released outdoors first."],
-      cite: ["mev"],
+      cite: ["mev_can"],
       confidence: "official",
     },
     foil: {
       bin: "general",
       steps: ["Wipe off food", "Put it in the pay-as-you-throw bag"],
       warn: ["Seoul lists aluminum foil as non-recyclable."],
-      cite: ["seoul2025"],
+      cite: ["mev_can", "seoul2025"],
       confidence: "official",
     },
     styrofoam: {
@@ -165,7 +213,7 @@ export default {
       bin: "food",
       steps: ["Drain the liquid", "Remove bones, shells and hard seeds (they are general waste)", "Put it in the food waste bin"],
       warn: ["Teabags and coffee grounds are accepted; bones and shells are not."],
-      cite: ["seoul2025"],
+      cite: ["seoul_food"],
       confidence: "official",
     },
     hazardous: {
@@ -186,7 +234,7 @@ export default {
       bin: "textile",
       steps: ["Make sure it is clean and dry", "Bag it", "Use the clothing bank near your building"],
       warn: ["Wet clothes are refused and end up incinerated."],
-      cite: ["mev"],
+      cite: ["mev_textile"],
       confidence: "official",
     },
     composite: {

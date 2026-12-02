@@ -93,7 +93,7 @@ export default {
     },
     paper_thermal: {
       bin: "blue",
-      steps: ["Blue dry-waste bin"],
+      steps: ["Keep it out of the clean paper you plan to recycle", "Blue dry-waste bin"],
       warn: ["No official BBMP line on thermal receipts — treat as dry waste, and do not mix it with clean paper for recycling."],
       cite: ["swm2016"],
       confidence: "unverified",
@@ -184,14 +184,14 @@ export default {
     },
     composite: {
       bin: "blue",
-      steps: ["Blue dry-waste bin (non-recyclable dry fraction)"],
+      steps: ["Do not put it with the recyclable dry waste", "Blue dry-waste bin (non-recyclable dry fraction)"],
       warn: ["Mixed-material goods are dry waste but not recyclable."],
       cite: ["swm2016"],
       confidence: "derived",
     },
     wood: {
       bin: "blue",
-      steps: ["Blue dry-waste bin"],
+      steps: ["Break long ones in half", "Blue dry-waste bin"],
       warn: ["Untreated wood can also be composted at home."],
       cite: ["swm2016"],
       confidence: "derived",

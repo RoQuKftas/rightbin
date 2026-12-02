@@ -9,7 +9,13 @@
 
 Built for **Arbiter Hacks V1** — Theme track: *Rethinking Waste*.
 
-Live demo: **https://roqukftas.github.io/rightbin/** · Tests: **[`/tests/`](https://roqukftas.github.io/rightbin/tests/)**
+Live demo: **https://rightbin-app.netlify.app** · Tests: **[`/tests/`](https://rightbin-app.netlify.app/tests/)** (48/48 passing)
+
+| Same photo, two cities | The rule engine's receipts |
+| --- | --- |
+| ![Result in Seoul](docs/result-seoul.jpg) | ![Rule packs](docs/packs.jpg) |
+
+<sub>Seoul: pay-as-you-throw. Austin: green compost cart, for the same 65 %-confident pizza box. Every line links to the sentence it came from.</sub>
 
 ---
 
@@ -133,11 +139,16 @@ references are rejected) and makes it usable in the city selector for the sessio
 
 ## Accuracy — measured, not claimed
 
-`EVALUATION.md` holds the protocol and the results. Short version: **6 of 6 curated samples resolved to the
-correct item on the first guess** (n = 6, curated by us, not a benchmark — we say so in the file, and the
-sample set is deliberately the six item types a judge is most likely to try).
+`EVALUATION.md` holds the protocol and the results. Short version, measured on the live build on 2026-12-02:
 
-Recognition is the weakest link, so it is not trusted: the top three candidates are always on screen, the
+* **Rule engine: 48/48 assertions pass** (4 cities × 28 items, citations, schema, conflicts, impact maths).
+* **Recognition: 5/6 top-1, 6/6 top-3** on the six built-in samples.
+
+The one miss is in the file, with its numbers: a sack of green soju bottles is read as *colored PET* (53 %)
+before *glass bottle* (20 %). We did not tune the prompts until the demo scored 6/6, because that would be
+fitting the test rather than the problem — CLIP knows bottle shape far better than bottle material.
+
+Recognition is the weakest link, so it is never trusted: the top three candidates are always on screen, the
 score is shown, low confidence is labelled, and the keyword search bypasses the model entirely.
 
 ## Impact method
@@ -169,13 +180,14 @@ if the rules do.
 
 ```
 index.html                 single-page app shell
+docs/                      screenshots used above
 css/style.css              all styling (no framework)
 js/app.js                  views, routing, dashboard, pack importer
 js/classify.js             CLIP loader, zero-shot, heuristic fallback
 js/engine.js               resolve() · validatePack() · impact maths
 js/items.js                item catalog + CLIP prompts + weights
 js/regions/*.js            one rule pack per city (data only)
-tests/index.html           browser test page
+tests/index.html           browser test page (see docs/tests.jpg)
 tests/cases.js             the assertions (shared with CI)
 scripts/verify-packs.mjs   node entry point for CI
 assets/samples/            six real photos a judge can click
