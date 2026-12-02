@@ -102,9 +102,12 @@ export async function classify(imageDataUrl, onProgress) {
   };
 }
 
-// --- heuristic fallback -------------------------------------------------
-// Deliberately small: five signals, a handful of rules. It is a safety net, not a model.
-export async function quickEstimate(imageDataUrl) {
+// --- colour/shape probe (not used for answers) --------------------------
+// Kept for the record: we tried a five-signal heuristic as the offline fallback and it was
+// not good enough to put a bin in front of a person — a dark photo of a pizza box scored
+// highest as "plastic bottle". A confident wrong answer is worse than asking, so the app
+// now falls back to search instead. See README → "What we deliberately did not do".
+export async function colourProbe(imageDataUrl) {
   const img = await new Promise((resolve, reject) => {
     const i = new Image();
     i.onload = () => resolve(i);

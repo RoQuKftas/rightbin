@@ -1,7 +1,7 @@
 // RightBin — app controller
 import { ITEMS, ITEMS_BY_ID, searchItems } from "./items.js";
 import { PACKS, PACKS_BY_ID, resolve, compareItem, impactOf, validatePack, registerPack, CO2E_FACTORS, defaultRegion } from "./engine.js";
-import { classify, quickEstimate, toDataUrl, getModelState } from "./classify.js";
+import { classify, toDataUrl, getModelState } from "./classify.js";
 
 // A tiny error monitor. It is how we can say "zero console errors" without a special build:
 // read window.__rbErrors in devtools after a session.
@@ -57,6 +57,13 @@ const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColo
 function esc(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
+function showModelNotice(detail) {
+  const box = $("#model-notice");
+  if (!box) return;
+  box.hidden = false;
+  box.innerHTML = `<strong>The on-device model did not load.</strong> If you are offline or a network filter blocked the CDN, recognition is unavailable — but every rule below still works. Type the item, or pick one from the list. <span class="muted">(${esc(String(detail).slice(0, 120))})</span>`;
+}
+
 function toast(msg) {
   const el = $("#toast");
   el.textContent = msg;
@@ -140,10 +147,10 @@ function renderSamples() {
     .join("");
 }
 
-function renderSearch(query = "") {
+function renderSearch(query = "", force = false) {
   const list = $("#search-results");
-  if (!query.trim()) { list.innerHTML = ""; return; }
-  const hits = searchItems(query, 8);
+  if (!query.trim() && !force) { list.innerHTML = ""; return; }
+  const hits = query.trim() ? searchItems(query, 8) : ITEMS.slice(0, 12);
   if (!hits.length) {
     list.innerHTML = `<li><button type="button" disabled style="color:var(--muted)">No match — try “bottle”, “box”, “영수증”.</button></li>`;
     return;
@@ -192,14 +199,13 @@ async function analyse(opts) {
   try {
     result = await classify(dataUrl, onProgress);
   } catch (err) {
-    error = err;
-    try {
-      result = await quickEstimate(dataUrl);
-    } catch (err2) {
-      setScan(false);
-      toast("Could not read that image. Pick the item from the list.");
-      return;
-    }
+    // No model, no fake answer. Send the user to the index, which needs no model at all,
+    // and say why.
+    setScan(false);
+    show("home");
+    showModelNotice(String((err && err.message) || err));
+    setTimeout(() => $("#search").focus(), 120);
+    return;
   }
   $("#scan-bar").style.width = "100%";
   $("#scan-title").textContent = "Done";
@@ -567,7 +573,7 @@ function wire() {
   });
 
   $("#search").addEventListener("input", (e) => renderSearch(e.target.value));
-  $("#search").addEventListener("focus", (e) => { if (e.target.value) renderSearch(e.target.value); });
+  $("#search").addEventListener("focus", (e) => renderSearch(e.target.value, true));
   $("#search-results").addEventListener("click", (e) => {
     const b = e.target.closest("[data-item]");
     if (!b) return;

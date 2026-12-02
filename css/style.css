@@ -147,6 +147,12 @@ button { font: inherit; color: inherit; }
 .sample span { display: block; font-size: 0.72rem; padding: 7px 7px 8px; line-height: 1.25; font-weight: 600; color: var(--ink-2); }
 .credit-line { font-size: 0.72rem; color: var(--muted); margin-top: 9px; }
 
+.notice {
+  margin: 22px 0 0; padding: 14px 16px; border-radius: 14px; font-size: 0.9rem;
+  background: var(--warn-soft); border: 1px solid #f2d9c5; color: #7a3a12;
+}
+.notice[hidden] { display: none; }
+
 /* ---------- search ---------- */
 .search-block { position: relative; margin: 26px 0 8px; }
 .field {

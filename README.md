@@ -42,8 +42,8 @@ RightBin answers with **your** place, and shows the sentence it came from.
 
 1. **Recognise the item on your device.** A quantized CLIP model (ViT-B/32, ONNX) runs in the browser through
    Transformers.js — WebGPU when available, WebAssembly otherwise. No server, no API key, no photo ever
-   leaving the tab. If the model cannot load (offline, blocked CDN) the app falls back to a colour/shape
-   estimate and says so, and the keyword search always works.
+   leaving the tab. If the model cannot load (offline, blocked CDN) the app says so and opens the item
+   index instead: no confident guess without a model, and the rules keep working.
 2. **Apply the city's rules, not a guess.** A rule pack per city (data, not code) resolves
    *item → bin → prep steps → warnings → citations*. National and local rules that disagree are shown
    side by side, with a note on which one applies where you live.
@@ -175,6 +175,9 @@ if the rules do.
 * **No invented numbers.** Every figure in the app links to the sentence it came from. Where an item is
   missing (Austin receipts, for example) the card is marked `unverified` rather than filled in.
 * **No training on user photos.** Nothing leaves the tab; there is no endpoint to send it to.
+* **No offline guess.** We built a colour/shape heuristic as the offline fallback, measured it, and removed
+  it: a dark photo of a pizza box scored highest as “plastic bottle”. Asking the user beats a confident
+  wrong bin, so without the model the app opens the index and says why.
 
 ## Repo map
 
@@ -183,7 +186,7 @@ index.html                 single-page app shell
 docs/                      screenshots used above
 css/style.css              all styling (no framework)
 js/app.js                  views, routing, dashboard, pack importer
-js/classify.js             CLIP loader, zero-shot, heuristic fallback
+js/classify.js             CLIP loader, zero-shot, image normalising
 js/engine.js               resolve() · validatePack() · impact maths
 js/items.js                item catalog + CLIP prompts + weights
 js/regions/*.js            one rule pack per city (data only)
