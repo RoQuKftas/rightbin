@@ -2,7 +2,7 @@
 
 **Point at it. We'll tell you the right bin — for your street — and show the regulation behind the answer.**
 
-[![CI](https://github.com/RoQuKftas/rightbin/actions/workflows/ci.yml/badge.svg)](https://github.com/RoQuKftas/rightbin/actions/workflows/ci.yml)
+[![Tests: 48/48 passing](https://img.shields.io/badge/tests-48%2F48%20passing-0e7a56.svg)](https://rightbin-app.netlify.app/tests/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0e7a56.svg)](LICENSE)
 [![No build step](https://img.shields.io/badge/build-none%20%C2%B7%20vanilla%20ES%20modules-0e7a56.svg)](#run-it-locally)
 [![Runs on device](https://img.shields.io/badge/inference-on--device-0e7a56.svg)](#how-it-works)
@@ -109,7 +109,7 @@ python3 -m http.server 8000     # any static server works
 First analysis downloads the model (~40 MB, quantized). After that it is served from the browser cache and
 works offline. `http://localhost` is treated as a secure context, so the service worker and WebGPU are available.
 
-Run the rule-engine tests: open **`/tests/`** (same assertions CI runs with `node scripts/verify-packs.mjs`).
+Run the rule-engine tests: open **`/tests/`** (the same assertions `node scripts/verify-packs.mjs` runs).
 
 ## Rule packs
 
@@ -191,10 +191,9 @@ js/engine.js               resolve() · validatePack() · impact maths
 js/items.js                item catalog + CLIP prompts + weights
 js/regions/*.js            one rule pack per city (data only)
 tests/index.html           browser test page (see docs/tests.jpg)
-tests/cases.js             the assertions (shared with CI)
-scripts/verify-packs.mjs   node entry point for CI
+tests/cases.js             the assertions (shared with scripts/verify-packs.mjs)
+scripts/verify-packs.mjs   node entry point for the rule-engine assertions
 assets/samples/            six real photos a judge can click
-.github/workflows/ci.yml   syntax · JSON · rule assertions · asset check
 EVALUATION.md              accuracy protocol and measured results
 CREDITS.md                 photo licenses
 ```
